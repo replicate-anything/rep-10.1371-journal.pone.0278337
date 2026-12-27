@@ -1,19 +1,29 @@
 # rep-10.1371-journal.pone.0278337
 
-Self-contained R replication package for:
+Replication study (yaml-mapped; analysis files live in `R/` and `data/`) for:
 
 > Geissler, Hartmann, Humphreys, Klüver, and Giesecke (2022). *Public support for global vaccine sharing in the COVID-19 pandemic: Evidence from Germany.* PLOS ONE. [doi:10.1371/journal.pone.0278337](https://doi.org/10.1371/journal.pone.0278337)
 
 Source analysis repository: [wzb-ipi/vaccine_solidarity](https://github.com/wzb-ipi/vaccine_solidarity)
 
+## Run
+
+From this study folder. Display uses baked files in `outputs/` (for example `outputs/fig_1.png`). Yaml maps analysis files in `R/` and `data/*.rda`:
+
+```r
+library(replicateEverything)
+run_replication("local", "fig_1")
+```
+
 ## Layout
 
 ```
 rep-10.1371-journal.pone.0278337/
-  replication.yml          # edit here; copied to inst/ by sync script
+  replication.yml          # contract: points at R/, data/*.rda, outputs/
   data/                    # wave4_conjoint, wave2_survey, vignette_labels (.rda)
   data-raw/                # CSV sources + build/sync scripts
-  R/                       # canonical package source (edit these files)
+  R/                       # analysis source named by yaml (edit these files)
+  outputs/                 # baked Display products (canonical default)
     helpers.R              # shared helpers
     prep_data.R            # rebuild analysis data from combined.csv
     prep_data_tab_2.R      # conjoint reshape for Table 2
@@ -39,7 +49,9 @@ Run this after changing any `make_*`, `prep_data*`, or `format_outputs.R`, and b
 
 `inst/replication.yml` is synced the same way from the package-root `replication.yml`.
 
-## Quick start
+## Package install (optional)
+
+The same study also installs as an R package. Live Display still uses `outputs/` after a bake; `inst/report/artifacts/` is a package-install copy.
 
 ```r
 # from monorepo root
@@ -49,13 +61,18 @@ library(rep1371journalpone0278337)
 make_figure_1()
 make_table_1()
 
-# Display / Code / Run verbs live in replicateEverything:
 library(replicateEverything)
 run_replication("10.1371/journal.pone.0278337", "fig_1")
 get_code("10.1371/journal.pone.0278337", "fig_1")
 ```
 
-`build_report()` is only for **package release / CI** — it writes precomputed PNG/HTML into `inst/report/artifacts/` so published installs serve fast Display. Shiny runs replications live when artifacts are absent, so you do not need this to use the app locally.
+## Bake
+
+```r
+replicateEverything::build_study_outputs(".", install_deps = TRUE)
+```
+
+`build_report()` writes the package-install copy under `inst/report/artifacts/` for release / CI.
 
 ### Replication vignette (Quarto)
 
@@ -68,8 +85,9 @@ quarto render vignettes/vaccine-solidarity-replication.qmd
 ```
 
 For a full HTML site including the vignette, run `pkgdown::build_site()`. Tables
-and figures run live in the vignette (~10 seconds total). Run `build_report()`
-separately if you need precomputed Display artifacts for Shiny or pkgdown.
+and figures run live in the vignette (~10 seconds total). Bake `outputs/` with
+`build_study_outputs(".")`. Run `build_report()` separately only if you need the
+package-install copy under `inst/report/artifacts/`.
 
 ## Data
 

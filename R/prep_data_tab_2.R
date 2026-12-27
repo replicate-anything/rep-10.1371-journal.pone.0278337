@@ -121,3 +121,7 @@ prep_data_tab_2 <- function(
     dplyr::mutate(rating = .data$rating - mean(.data$rating)) |>
     dplyr::ungroup()
 }
+
+#' @rdname prep_data_tab_2
+#' @export
+make_prep_data_tab_2 <- prep_data_tab_2

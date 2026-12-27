@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-20T19:00:58Z",
+  "folder": "10.1371_journal.pone.0278337",
+  "doi": "10.1371/journal.pone.0278337",
+  "prep": {
+    "prep_data_tab_2": {
+      "status": "ok",
+      "output": "outputs/prep_data_tab_2.rds",
+      "source": "prep"
+    }
+  },
+  "replications": {
+    "fig_1": {
+      "status": "ok",
+      "artifact": "outputs/fig_1.png",
+      "format": "ggplot"
+    },
+    "fig_2": {
+      "status": "ok",
+      "artifact": "outputs/fig_2.png",
+      "format": "ggplot"
+    },
+    "fig_3": {
+      "status": "ok",
+      "artifact": "outputs/fig_3.png",
+      "format": "ggplot"
+    },
+    "fig_4": {
+      "status": "ok",
+      "artifact": "outputs/fig_4.png",
+      "format": "ggplot"
+    },
+    "fig_5": {
+      "status": "ok",
+      "artifact": "outputs/fig_5.png",
+      "format": "ggplot"
+    },
+    "fig_6": {
+      "status": "ok",
+      "artifact": "outputs/fig_6.png",
+      "format": "ggplot"
+    },
+    "fig_7": {
+      "status": "ok",
+      "artifact": "outputs/fig_7.png",
+      "format": "ggplot"
+    },
+    "fig_8": {
+      "status": "ok",
+      "artifact": "outputs/fig_8.png",
+      "format": "ggplot"
+    },
+    "tab_2": {
+      "status": "ok",
+      "artifact": "outputs/tab_2.html",
+      "format": "html"
+    },
+    "tab_1": {
+      "status": "ok",
+      "artifact": "outputs/tab_1.html",
+      "format": "html"
+    }
+  },
+  "study_repo": "replicate-anything/rep-10.1371-journal.pone.0278337",
+  "study_folder": "rep-10.1371-journal.pone.0278337"
+}
