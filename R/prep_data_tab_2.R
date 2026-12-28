@@ -5,9 +5,21 @@
 #' @return Long-format conjoint data with demeaned attributes and ratings.
 #' @export
 prep_data_tab_2 <- function(
-  wave2_survey = wave2_survey,
-  vignette_labels = vignette_labels
+  wave2_survey = NULL,
+  vignette_labels = NULL
 ) {
+  if (is.null(wave2_survey) || is.null(vignette_labels)) {
+    env <- new.env(parent = emptyenv())
+    if (is.null(wave2_survey)) {
+      utils::data("wave2_survey", package = "rep1371journalpone0278337", envir = env)
+      wave2_survey <- env$wave2_survey
+    }
+    if (is.null(vignette_labels)) {
+      utils::data("vignette_labels", package = "rep1371journalpone0278337", envir = env)
+      vignette_labels <- env$vignette_labels
+    }
+  }
+
   conjoints <- dplyr::bind_rows(
     wave2_survey |>
       dplyr::mutate(

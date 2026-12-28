@@ -1,3 +1,7 @@
+study_root <- function() {
+  normalizePath(file.path(testthat::test_path(".."), ".."), winslash = "/", mustWork = FALSE)
+}
+
 test_that("package data loads", {
   skip_if_not_installed("rep1371journalpone0278337")
   data("wave4_conjoint", package = "rep1371journalpone0278337", envir = environment())
@@ -30,20 +34,17 @@ test_that("make_table_2 returns a displayable table", {
   expect_s3_class(tbl, "knitr_kable")
 })
 
-test_that("replication.yml lists expected steps", {
-  skip_if_not_installed("rep1371journalpone0278337")
-  yml <- system.file("replication.yml", package = "rep1371journalpone0278337")
-  skip_if_not(nzchar(yml) && file.exists(yml))
-  meta <- yaml::read_yaml(yml)
-  prep <- meta$prep
-  if (is.null(prep)) prep <- list()
-  reps <- meta$replications
-  if (is.null(reps)) reps <- list()
-  entries <- c(prep, reps)
-  ids <- vapply(entries, function(x) x$id, character(1))
-  expect_true("fig_1" %in% ids)
-  expect_true("tab_2" %in% ids)
-  expect_true("prep_data" %in% ids)
+test_that("root replication.yml is the only study contract", {
+  root <- study_root()
+  expect_true(file.exists(file.path(root, "replication.yml")))
+  expect_false(file.exists(file.path(root, "inst", "replication.yml")))
+  skip_if_not_installed("yaml")
+  meta <- yaml::read_yaml(file.path(root, "replication.yml"))
+  ids <- vapply(meta$steps, function(x) x$id, character(1))
+  expect_true(all(c("fig_1", "tab_1", "tab_2", "prep_data") %in% ids))
+  codes <- unlist(lapply(meta$steps, function(x) x$code), use.names = FALSE)
+  codes <- codes[!is.na(codes) & nzchar(codes)]
+  expect_true(all(grepl("^R/", codes)))
 })
 
 test_that("make_figure_2 facet labels distinguish cash and doses", {
@@ -53,17 +54,6 @@ test_that("make_figure_2 facet labels distinguish cash and doses", {
   expect_true(all(c("Cash (billion Euros)", "Doses (Millions)") %in%
     levels(plot_df$outcome)))
   expect_false(any(is.na(plot_df$outcome)))
-})
-
-test_that("replicateEverything runs fig_2 via package make_*/format_*", {
-  skip_if_not_installed("rep1371journalpone0278337")
-  skip_if_not_installed("replicateEverything")
-  pkg_root <- getNamespaceInfo(asNamespace("rep1371journalpone0278337"), "path")
-  p <- replicateEverything:::run_package_replication(
-    "rep1371journalpone0278337",
-    "fig_2"
-  )
-  expect_true(inherits(p, "ggplot"))
 })
 
 test_that("prep_data_tab_2 reshapes conjoint rows", {

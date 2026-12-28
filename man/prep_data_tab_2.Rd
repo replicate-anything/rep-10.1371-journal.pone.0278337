@@ -2,9 +2,12 @@
 % Please edit documentation in R/prep_data_tab_2.R
 \name{prep_data_tab_2}
 \alias{prep_data_tab_2}
+\alias{make_prep_data_tab_2}
 \title{Reshape wave 2 conjoint tasks into long format for Table 2}
 \usage{
-prep_data_tab_2(wave2_survey = wave2_survey, vignette_labels = vignette_labels)
+prep_data_tab_2(wave2_survey = NULL, vignette_labels = NULL)
+
+make_prep_data_tab_2(wave2_survey = NULL, vignette_labels = NULL)
 }
 \arguments{
 \item{wave2_survey}{Wave 2 respondent-level data.}

@@ -14,5 +14,5 @@ home:
 
 articles:
 - title: Replication vignette
-  desc: Reproduce main tables and figures from inst/replication_code/
+  desc: Reproduce main tables and figures from the package analysis functions
   contents: vaccine-solidarity-replication
