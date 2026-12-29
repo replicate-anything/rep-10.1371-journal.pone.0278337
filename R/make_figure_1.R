@@ -1,3 +1,4 @@
+source("R/helpers.R")
 #' Figure 1 — distribution of support for contributions of different sizes
 #'
 #' @param data Wave 4 conjoint data. Defaults to [wave4_conjoint].

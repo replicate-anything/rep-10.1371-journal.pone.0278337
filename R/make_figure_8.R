@@ -1,3 +1,4 @@
+source("R/helpers.R")
 #' Figure 8 — results refreshment sample
 #'
 #' @param data Wave 4 conjoint data. Defaults to [wave4_conjoint].

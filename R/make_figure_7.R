@@ -1,3 +1,4 @@
+source("R/helpers.R")
 #' Figure 7 — marginal effects of conditions by migration background
 #'
 #' @param data Wave 4 conjoint data. Defaults to [wave4_conjoint].

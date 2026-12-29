@@ -1,3 +1,4 @@
+source("R/helpers.R")
 #' Table 1 — structural parameter estimates
 #'
 #' @param data Wave 4 conjoint data. Defaults to [wave4_conjoint].

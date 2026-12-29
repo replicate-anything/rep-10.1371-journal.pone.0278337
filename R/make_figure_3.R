@@ -1,3 +1,4 @@
+source("R/helpers.R")
 #' Figure 3 — effect of video treatment on individual solidarity
 #'
 #' @param data Wave 2 survey data. Defaults to [wave2_survey].

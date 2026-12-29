@@ -1,3 +1,4 @@
+source("R/helpers.R")
 #' Reshape wave 2 conjoint tasks into long format for Table 2
 #'
 #' @param wave2_survey Wave 2 respondent-level data.

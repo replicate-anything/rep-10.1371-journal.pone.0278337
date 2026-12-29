@@ -1,3 +1,5 @@
+source("R/helpers.R")
+source("R/prep_data_tab_2.R")
 #' Table 2 — additional analyses (wave 2 conjoint)
 #'
 #' @param survey Wave 2 survey data. Defaults to [wave2_survey].

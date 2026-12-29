@@ -1,3 +1,4 @@
+source("R/helpers.R")
 #' Figure 5 — levels of support by migration background
 #'
 #' @param data Wave 4 conjoint data. Defaults to [wave4_conjoint].
